@@ -1,23 +1,80 @@
 /** @type {import('tailwindcss').Config} */
+const palette = {
+  midnight: "#071D16",
+  deep: "#0E3B2E",
+  forest: "#174D38",
+  green: "#2E7D5B",
+  mint: "#5EBE97",
+  pale: "#D6F7E8",
+};
+
 module.exports = {
   content: ["./views/**/*.{html,ejs}"],
   theme: {
-    extend: {
-      colors: {
-        brand: {
-          50: "#f0f4f4",
-          100: "#dfe8e8",
-          200: "#c3d2d3",
-          300: "#9ab5b7",
-          400: "#66898d",
-          500: "#273F42",
-          600: "#203639",
-          700: "#1b2c2f",
-          800: "#152326",
-          900: "#101a1c",
-        },
+    colors: {
+      transparent: "transparent",
+      current: "currentColor",
+      black: palette.midnight,
+      brand: {
+        50: palette.forest,
+        100: palette.green,
+        200: palette.mint,
+        300: palette.mint,
+        400: palette.deep,
+        500: palette.forest,
+        600: palette.green,
+        700: palette.pale,
+        800: palette.deep,
+        900: palette.midnight,
       },
+      gray: {
+        50: palette.midnight,
+        100: palette.deep,
+        200: palette.forest,
+        300: palette.green,
+        400: palette.mint,
+        500: palette.mint,
+        600: palette.mint,
+        700: palette.pale,
+        800: palette.pale,
+        900: palette.pale,
+      },
+      blue: {
+        600: palette.mint,
+        700: palette.green,
+        800: palette.pale,
+      },
+      emerald: {
+        600: palette.mint,
+      },
+      red: {
+        50: palette.deep,
+        100: palette.deep,
+        200: palette.forest,
+        300: palette.green,
+        400: palette.mint,
+        600: palette.mint,
+        700: palette.pale,
+      },
+    },
+    boxShadow: {
+      sm: "0 1px 2px 0 rgb(7 29 22 / 0.25)",
+      DEFAULT: "0 1px 3px 0 rgb(7 29 22 / 0.3), 0 1px 2px -1px rgb(7 29 22 / 0.3)",
+      md: "0 4px 6px -1px rgb(7 29 22 / 0.3), 0 2px 4px -2px rgb(7 29 22 / 0.3)",
+      lg: "0 10px 15px -3px rgb(7 29 22 / 0.3), 0 4px 6px -4px rgb(7 29 22 / 0.3)",
+      xl: "0 20px 25px -5px rgb(7 29 22 / 0.3), 0 8px 10px -6px rgb(7 29 22 / 0.3)",
+      "2xl": "0 25px 50px -12px rgb(7 29 22 / 0.4)",
+      inner: "inset 0 2px 4px 0 rgb(7 29 22 / 0.25)",
+      none: "0 0 #071D1600",
+    },
+    dropShadow: {
+      sm: "0 1px 1px rgb(7 29 22 / 0.25)",
+      DEFAULT: "0 1px 2px rgb(7 29 22 / 0.3)",
+      md: "0 3px 3px rgb(7 29 22 / 0.3)",
+      lg: "0 4px 4px rgb(7 29 22 / 0.3)",
+      xl: "0 9px 7px rgb(7 29 22 / 0.25)",
+      "2xl": "0 25px 25px rgb(7 29 22 / 0.3)",
     },
   },
   plugins: [],
-}
+};

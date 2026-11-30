@@ -8,6 +8,21 @@ const User = require("../models/userModel.js");
 const bcrypt = require("bcryptjs");
 const rootDir = require("../utils/pathUtil");
 
+const removeStoredFile = async (storedPath, folder) => {
+  if (!storedPath) {
+    return;
+  }
+
+  const filePath = path.join(rootDir, folder, path.basename(storedPath));
+  try {
+    await fs.unlink(filePath);
+  } catch (err) {
+    if (err.code !== "ENOENT") {
+      throw err;
+    }
+  }
+};
+
 const findHouseRulesPdf = async (homeId) => {
   if (!mongoose.Types.ObjectId.isValid(homeId)) {
     return null;
@@ -24,7 +39,14 @@ const findHouseRulesPdf = async (homeId) => {
   }
 
   const filePath = path.join(rootDir, "rules", filename);
-  await fs.access(filePath);
+  try {
+    await fs.access(filePath);
+  } catch (err) {
+    if (err.code === "ENOENT") {
+      return null;
+    }
+    throw err;
+  }
 
   return { home, filePath };
 };
@@ -208,23 +230,27 @@ exports.edit = (req, res, next) => {
     }
   });
 };
-exports.deleteHome = (req, res, next) => {
+exports.deleteHome = async (req, res, next) => {
   const homeId = req.params.id;
-  homes.findById(homeId).then((home) => {
+  if (!mongoose.Types.ObjectId.isValid(homeId)) {
+    return res.redirect("/admin/home-list");
+  }
+
+  try {
+    const home = await homes.findByIdAndDelete(homeId);
     if (!home) {
-      console.log("home not found..!");
       return res.redirect("/admin/home-list");
-    } else {
-      homes
-        .findByIdAndDelete(homeId)
-        .then(() => {
-          res.redirect("/admin/home-list");
-        })
-        .catch((error) => {
-          console.log("erro happend while deleting from database.!", error);
-        });
     }
-  });
+
+    await Promise.all([
+      removeStoredFile(home.photo, "uploads"),
+      removeStoredFile(home.homeRules, "rules"),
+    ]);
+
+    return res.redirect("/admin/home-list");
+  } catch (err) {
+    return next(err);
+  }
 };
 
 exports.favHomeDelete = async (req, res, next) => {

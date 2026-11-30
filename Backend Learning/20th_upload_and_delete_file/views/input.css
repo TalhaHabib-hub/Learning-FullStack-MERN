@@ -1,11 +1,20 @@
 
 
+:root {
+    --midnight: #071D16;
+    --deep-emerald: #0E3B2E;
+    --forest: #174D38;
+    --green: #2E7D5B;
+    --mint: #5EBE97;
+    --pale-mint: #D6F7E8;
+}
+
 /* NAVBAR */
 .hotel-header {
-    background: #273F42;
-    color: white;
+    background: var(--forest);
+    color: var(--pale-mint);
     padding: 16px 25px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    box-shadow: 0 4px 12px rgba(7,29,22,0.3);
     position: relative;
     z-index: 100;
 }
@@ -30,7 +39,7 @@
 
 .hotel-nav-links > li > a {
     display: block;
-    color: white;
+    color: var(--pale-mint);
     text-decoration: none;
     padding: 11px 20px;
     border-radius: 8px;
@@ -38,7 +47,7 @@
 }
 
 .hotel-nav-links > li > a:hover {
-    background: rgba(255,255,255,0.18);
+    background: rgba(94,190,151,0.18);
 }
 
 /* DROPDOWN */
@@ -47,12 +56,12 @@
     top: calc(100% + 8px);
     left: 0;
     width: 230px;
-    background: white;
+    background: var(--deep-emerald);
     list-style: none;
     padding: 8px;
     margin: 0;
     border-radius: 12px;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+    box-shadow: 0 12px 30px rgba(7,29,22,0.4);
 
     opacity: 0;
     visibility: hidden;
@@ -80,15 +89,15 @@
 .hotel-dropdown-menu li a {
     display: block;
     padding: 12px 14px;
-    color: #333;
+    color: var(--pale-mint);
     text-decoration: none;
     border-radius: 7px;
     transition: background 0.2s ease, color 0.2s ease;
 }
 
 .hotel-dropdown-menu li a:hover {
-    background: #f0f4f4;
-    color: #203639;
+    background: var(--forest);
+    color: var(--mint);
 }
 
 /* MOBILE */
@@ -113,3 +122,49 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+    :root {
+        color-scheme: dark;
+    }
+
+    *, ::before, ::after {
+        border-color: #174D38;
+        --tw-ring-offset-color: #071D16;
+        --tw-ring-color: #2E7D5B;
+    }
+
+    ::selection {
+        background-color: #2E7D5B;
+        color: #D6F7E8;
+    }
+
+    body {
+        background-color: #071D16;
+        color: #D6F7E8;
+    }
+
+    ::placeholder {
+        color: #5EBE97;
+        opacity: 1;
+    }
+
+    input[type="file"]::file-selector-button {
+        margin-right: 0.75rem;
+        border: 1px solid #2E7D5B;
+        border-radius: 0.5rem;
+        background-color: #174D38;
+        color: #D6F7E8;
+        padding: 0.5rem 0.75rem;
+        cursor: pointer;
+    }
+
+    input[type="file"]::file-selector-button:hover {
+        background-color: #2E7D5B;
+    }
+
+    option {
+        background-color: #0E3B2E;
+        color: #D6F7E8;
+    }
+}
