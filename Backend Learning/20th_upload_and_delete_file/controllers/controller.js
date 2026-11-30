@@ -1,6 +1,8 @@
 const homes = require("../models/appModel.js");
 
 const mongoose = require("mongoose");
+const path = require("path");
+const fs = require("node:fs/promises");
 const { check, validationResult } = require("express-validator");
 const User = require("../models/userModel.js");
 const bcrypt = require("bcryptjs");
@@ -14,26 +16,36 @@ exports.addHome = (req, res, next) => {
   });
 };
 
-exports.addHomePost = (req, res, next) => {
+exports.addHomePost = async (req, res, next) => {
   const { houseName, location, price, description } = req.body;
-  console.log(houseName, location, price, description);
-  console.log(req.file);
-  if (!req.file) {
-    console.log('No image provided');
-    return res.status(422).send('No image is provided');
+  console.log("Talha-->", req.files);
+  const photo = req.files?.photo?.[0];
+  const rules = req.files?.homeRules?.[0];
+  if (!photo) {
+    return res.status(422).send("Please upload a home photo");
   }
-  
+
   const newHome = new homes({
     houseName,
     location,
     price,
-    photo: req.file.path,
+    photo: `uploads/${photo.filename}`,
     description,
   });
-  newHome.save().then(() => {
+  try {
+    if (rules) {
+      const rulesFilename = `${newHome._id}${path.extname(rules.originalname)}`;
+      const rulesPath = path.join(path.dirname(rules.path), rulesFilename);
+      await fs.rename(rules.path, rulesPath);
+      newHome.homeRules = `rules/${rulesFilename}`;
+    }
+
+    await newHome.save();
     console.log("home saved successfully");
-    res.redirect("/");
-  }).catch(next);
+    return res.redirect("/");
+  } catch (err) {
+    return next(err);
+  }
 };
 
 exports.home = (req, res, next) => {

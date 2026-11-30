@@ -5,6 +5,7 @@ const dns = require("node:dns");
 dns.setServers(["1.1.1.1", "1.0.0.1"]);
 
 const path = require("path");
+const fs = require("node:fs");
 const express = require("express");
 const mongoose = require("mongoose");
 const session = require("express-session");
@@ -46,7 +47,13 @@ const randomString = (length) => {
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
-    cb(null, "uploads/");
+    const folder = file.fieldname === "homeRules" ? "rules" : "uploads";
+    const destination = path.join(rootDir, folder);
+
+    fs.mkdir(destination, { recursive: true }, (err) => {
+      if (err) return cb(err);
+      cb(null, destination);
+    });
   },
   filename: (req, file, cb) => {
     cb(null, randomString(10) + "-" + file.originalname);
@@ -54,13 +61,26 @@ const storage = multer.diskStorage({
 });
 
 
+// const fileFilter = (req, file, cb) => {
+//   if (['image/png', 'image/jpeg', 'image/jpg'].includes(file.mimetype)) {
+//     cb(null, true);
+//   } else {
+//     cb(null, false);
+//   }
+// }
 const fileFilter = (req, file, cb) => {
-  if (['image/png', 'image/jpeg', 'image/jpg'].includes(file.mimetype)) {
-    cb(null, true);
-  } else {
-    cb(null, false);
-  }
-}
+  const imageTypes = ["image/jpeg", "image/png", "image/jpg"];
+  const documentTypes = [
+    "application/pdf",
+    "application/msword",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  ];
+
+  const allowedTypes =
+    file.fieldname === "photo" ? imageTypes : documentTypes;
+
+  cb(null, allowedTypes.includes(file.mimetype));
+};
 
 const multerOptions = {
   storage,
@@ -82,7 +102,11 @@ const storageMult = multer.diskStorage({
 // these below are things for requst handling and file handling 
 app.use(express.urlencoded());
 app.use(express.static(path.join(rootDir, "public")));
-app.use(multer(multerOptions).single('photo'));//
+// app.use(multer(multerOptions).single('photo'));//
+app.use(multer(multerOptions).fields([
+  { name: "photo", maxCount: 1 },
+  { name: "homeRules", maxCount: 1 },
+]))
 app.use('/uploads/', express.static(path.join(rootDir, 'uploads')));
 app.use(
   session({

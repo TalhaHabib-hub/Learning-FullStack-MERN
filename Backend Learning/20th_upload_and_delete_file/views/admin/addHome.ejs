@@ -27,12 +27,28 @@
           placeholder="Enter price per night"
           class="mb-4 w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 transition focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-100"
        required />
-        <input
-          type="file"
-          name="photo"
-          accept="image/jpg, image/jpeg, image/png"
-          class="mb-4 w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 transition focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-100"
-        />
+        <label for="home-photo" class="mb-4 block">
+          <span class="mb-2 block text-sm font-medium text-gray-700">Home photo</span>
+          <input
+            id="home-photo"
+            type="file"
+            name="photo"
+            accept="image/jpeg,image/png,.jpg,.jpeg,.png"
+            class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 transition focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-100"
+          />
+          <span class="mt-1 block text-xs text-gray-500">Choose a JPG or PNG image.</span>
+        </label>
+        <label for="home-rules" class="mb-4 block">
+          <span class="mb-2 block text-sm font-medium text-gray-700">House rules document</span>
+          <input
+            id="home-rules"
+            type="file"
+            name="homeRules"
+            accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 transition focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-100"
+          />
+          <span class="mt-1 block text-xs text-gray-500">Choose a PDF or Word document.</span>
+        </label>
         <textarea
           name="description"
           placeholder="Enter description about the home"

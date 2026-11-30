@@ -14,6 +14,7 @@ const homeSchema = new mongoose.Schema({
     required: true,
   },
   photo: String,
+  homeRules: String,
   description: String,
 });
 
