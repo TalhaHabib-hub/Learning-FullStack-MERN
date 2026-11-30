@@ -70,11 +70,7 @@ const storage = multer.diskStorage({
 // }
 const fileFilter = (req, file, cb) => {
   const imageTypes = ["image/jpeg", "image/png", "image/jpg"];
-  const documentTypes = [
-    "application/pdf",
-    "application/msword",
-    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-  ];
+  const documentTypes = ["application/pdf"];
 
   const allowedTypes =
     file.fieldname === "photo" ? imageTypes : documentTypes;

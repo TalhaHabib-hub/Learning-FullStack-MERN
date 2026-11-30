@@ -1,0 +1,33 @@
+<%- include('../partials/head') %>
+  </head>
+  <body class="min-h-screen bg-gray-50 text-gray-900 antialiased">
+    <%- include('../partials/nav') %>
+    <main class="container mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+      <header class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="mb-2 text-sm font-semibold uppercase tracking-widest text-brand-600">House information</p>
+          <h1 class="text-3xl font-bold tracking-tight text-gray-900">House rules</h1>
+          <p class="mt-2 text-gray-600"><%= home.houseName %></p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="/<%= home._id %>" class="inline-flex items-center justify-center rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50">
+            Back to home
+          </a>
+          <a href="/rules/<%= home._id %>/download" class="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" />
+            </svg>
+            Download PDF
+          </a>
+        </div>
+      </header>
+      <section class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+        <iframe
+          src="/rules/<%= home._id %>/file"
+          title="House rules PDF for <%= home.houseName %>"
+          class="h-[75vh] min-h-[500px] w-full"
+        ></iframe>
+      </section>
+    </main>
+  </body>
+</html>

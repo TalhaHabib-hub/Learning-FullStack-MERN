@@ -30,13 +30,15 @@
               <h2 class="truncate text-sm font-semibold text-gray-900"><%= home.houseName %></h2>
               <div class="mt-1 flex min-w-0 items-center justify-between gap-x-3 text-sm">
                 <p class="min-w-0 flex-1 truncate text-gray-500"><%= home.location %></p>
-                <a href="/rules/<%= home._id %>" class="inline-flex shrink-0 items-center gap-1.5 font-medium text-blue-600 transition hover:text-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 3v5h5M9 14h6m-6 3h6" />
-                  </svg>
-                  <span>Download house rules</span>
-                </a>
+                <% if (isLoggedIn && home.homeRules && home.homeRules.toLowerCase().endsWith(".pdf")) { %>
+                  <a href="/rules/<%= home._id %>" class="inline-flex shrink-0 items-center gap-1.5 font-medium text-blue-600 transition hover:text-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14 3v5h5M9 14h6m-6 3h6" />
+                    </svg>
+                    <span>View house rules</span>
+                  </a>
+                <% } %>
               </div>
               <div class="mt-2 flex items-baseline gap-1 text-sm">
                 <span class="font-semibold text-gray-900">$<%= home.price %></span>

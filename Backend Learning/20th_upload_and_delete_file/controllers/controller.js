@@ -6,6 +6,28 @@ const fs = require("node:fs/promises");
 const { check, validationResult } = require("express-validator");
 const User = require("../models/userModel.js");
 const bcrypt = require("bcryptjs");
+const rootDir = require("../utils/pathUtil");
+
+const findHouseRulesPdf = async (homeId) => {
+  if (!mongoose.Types.ObjectId.isValid(homeId)) {
+    return null;
+  }
+
+  const home = await homes.findById(homeId);
+  if (!home || !home.homeRules) {
+    return null;
+  }
+
+  const filename = path.basename(home.homeRules);
+  if (path.extname(filename).toLowerCase() !== ".pdf") {
+    return null;
+  }
+
+  const filePath = path.join(rootDir, "rules", filename);
+  await fs.access(filePath);
+
+  return { home, filePath };
+};
 
 exports.addHome = (req, res, next) => {
   res.render("admin/addHome", {
@@ -34,7 +56,7 @@ exports.addHomePost = async (req, res, next) => {
   });
   try {
     if (rules) {
-      const rulesFilename = `${newHome._id}${path.extname(rules.originalname)}`;
+      const rulesFilename = `${newHome._id}.pdf`;
       const rulesPath = path.join(path.dirname(rules.path), rulesFilename);
       await fs.rename(rules.path, rulesPath);
       newHome.homeRules = `rules/${rulesFilename}`;
@@ -43,6 +65,60 @@ exports.addHomePost = async (req, res, next) => {
     await newHome.save();
     console.log("home saved successfully");
     return res.redirect("/");
+  } catch (err) {
+    return next(err);
+  }
+};
+
+exports.houseRulesPage = async (req, res, next) => {
+  try {
+    const rules = await findHouseRulesPdf(req.params.homeId);
+    if (!rules) {
+      return next();
+    }
+
+    return res.render("store/house-rules", {
+      pageTitle: `House Rules - ${rules.home.houseName}`,
+      isLoggedIn: req.session.isLoggedIn,
+      user: req.session.user,
+      home: rules.home,
+    });
+  } catch (err) {
+    return next(err);
+  }
+};
+
+exports.houseRulesPdf = async (req, res, next) => {
+  try {
+    const rules = await findHouseRulesPdf(req.params.homeId);
+    if (!rules) {
+      return next();
+    }
+
+    res.type("application/pdf");
+    res.setHeader("Content-Disposition", `inline; filename="${rules.home._id}.pdf"`);
+    return res.sendFile(rules.filePath, (err) => {
+      if (err) {
+        return next(err);
+      }
+    });
+  } catch (err) {
+    return next(err);
+  }
+};
+
+exports.downloadHouseRulesPdf = async (req, res, next) => {
+  try {
+    const rules = await findHouseRulesPdf(req.params.homeId);
+    if (!rules) {
+      return next();
+    }
+
+    return res.download(rules.filePath, `${rules.home._id}.pdf`, (err) => {
+      if (err) {
+        return next(err);
+      }
+    });
   } catch (err) {
     return next(err);
   }
