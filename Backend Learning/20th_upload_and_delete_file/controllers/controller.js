@@ -286,14 +286,6 @@ exports.store = (req, res, next) => {
     user:req.session.user,
   });
 };
-exports.booking = (req, res, next) => {
-  res.render("store/booking", {
-    pageTitle: "booking Page",
-    isLoggedIn: req.session.isLoggedIn,
-    user:req.session.user,
-  });
-};
-
 exports.favorites = async (req, res, next) => {
   // console.log(req.session.user.populate('favourites'));
   const userId = req.session.user.id;
@@ -319,43 +311,6 @@ exports.Postfavorites = async (req, res, next) => {
     await user.save();
   }
   res.redirect('/store/favorites');
-};
-exports.homeDetails = (req, res, next) => {
-  const homeId = req.params.homeId; // this will get the id
-
-  if (!mongoose.Types.ObjectId.isValid(homeId)) {
-    return next();
-  }
-
-  homes
-    .findById(homeId)
-    .then((home) => {
-      if (!home) {
-        return next();
-      }
-
-      res.render("store/home-detail", {
-        home: home,
-        pageTitle: "Home Details",
-        isLoggedIn: req.session.isLoggedIn,
-        user:req.session.user,
-      });
-    })
-    .catch(next);
-};
-exports.homesList = (req, res, next) => {
-  res.render("store/homeList", {
-    pageTitle: "Home List",
-    isLoggedIn: req.session.isLoggedIn,
-    user:req.session.user,
-  });
-};
-exports.reservations = (req, res, next) => {
-  res.render("store/reserver", {
-    pageTitle: "Reservations Page",
-    isLoggedIn: req.session.isLoggedIn,
-    user:req.session.user,
-  });
 };
 // login
 exports.loginAction = (req, res, next) => {
