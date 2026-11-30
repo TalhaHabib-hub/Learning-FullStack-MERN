@@ -55,7 +55,7 @@ const storage = multer.diskStorage({
 
 
 const fileFilter = (req, file, cb) => {
-  if (file.mimetype === 'image/png' || file.mimetype === 'image/jpg' || file.mimetype === 'image/png') {
+  if (['image/png', 'image/jpeg', 'image/jpg'].includes(file.mimetype)) {
     cb(null, true);
   } else {
     cb(null, false);
@@ -66,6 +66,7 @@ const multerOptions = {
   storage,
   fileFilter,
 }
+
 
 const storageMult = multer.diskStorage({
   destination: (req, file, cb) => {
@@ -82,6 +83,7 @@ const storageMult = multer.diskStorage({
 app.use(express.urlencoded());
 app.use(express.static(path.join(rootDir, "public")));
 app.use(multer(multerOptions).single('photo'));//
+app.use('/uploads/', express.static(path.join(rootDir, 'uploads')));
 app.use(
   session({
     // Secret key used to sign the session ID cookie and encrypt session data
