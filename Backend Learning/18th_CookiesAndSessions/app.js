@@ -1,5 +1,7 @@
 
 
+require('dotenv').config();
+
 // dns.setServers(["8.8.8.8", "8.8.4.4"]);
 const dns = require("node:dns");
 dns.setServers(["1.1.1.1", "1.0.0.1"]);
@@ -16,8 +18,11 @@ const { authRouter } = require("./routes/authRouter");
 const rootDir = require("./utils/pathUtil");
 const { error } = require("./controllers/errorController");
 
-const MONGO_URL =
-  "mongodb+srv://talhahabib842653_db_user:842653574159@cluster0.btizmj9.mongodb.net/airbnb";
+const MONGO_URL = process.env.MONGO_URL;
+
+if (!MONGO_URL) {
+  throw new Error('Missing required MONGO_URL environment variable');
+}
 
 const app = express();
 

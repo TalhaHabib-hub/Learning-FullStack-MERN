@@ -1,10 +1,16 @@
+require('dotenv').config();
+
 const dns = require('dns');
 dns.setServers(['1.1.1.1', '1.0.0.1']);
 const mongodb = require('mongodb');
 
 const MongoClient = mongodb.MongoClient;
 
-const MONGO_URL = "mongodb+srv://talhahabib842653_db_user:842653574159@cluster0.btizmj9.mongodb.net/";
+const MONGO_URL = process.env.MONGO_URL;
+
+if (!MONGO_URL) {
+  throw new Error('Missing required MONGO_URL environment variable');
+}
 
 let _db;
 

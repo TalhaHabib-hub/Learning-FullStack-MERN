@@ -1,15 +1,17 @@
 <%- include('../partials/head') %>
   </head>
-  <body class="min-h-screen bg-gray-50 text-gray-900 antialiased">
+  <body class="flex min-h-screen flex-col bg-gray-50 text-gray-900 antialiased">
     <%- include('../partials/nav') %>
-    <main class="container mx-auto mt-20 text-center">
-      <h2 class="mb-4 text-6xl font-bold text-brand-600">404</h2>
-      <p class="text-2xl text-gray-700 mb-8">Oops! Page Not Found</p>
-      <a
-        href="/"
-        class="rounded-lg bg-brand-500 px-6 py-2 text-brand-700 transition duration-300 hover:bg-brand-600"
-        >Go Back Home</a
-      >
+    <main class="mx-auto flex min-h-[65vh] max-w-3xl items-center justify-center px-4 py-16">
+      <section class="w-full rounded-3xl border border-gray-200 bg-white px-6 py-14 text-center shadow-sm sm:px-12">
+        <p class="text-sm font-semibold uppercase tracking-widest text-brand-600">Page not found</p>
+        <h1 class="mt-4 text-7xl font-bold tracking-tight text-gray-900">404</h1>
+        <p class="mt-4 text-lg text-gray-600">We couldn’t find the page you were looking for.</p>
+        <a href="/" class="mt-8 inline-flex rounded-full bg-brand-500 px-6 py-3 font-semibold text-white transition hover:bg-brand-600">
+          Back to explore
+        </a>
+      </section>
     </main>
+    <%- include('../partials/footer') %>
   </body>
 </html>

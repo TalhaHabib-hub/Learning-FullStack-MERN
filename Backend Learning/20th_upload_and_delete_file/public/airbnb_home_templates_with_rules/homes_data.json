@@ -1,0 +1,302 @@
+[
+  {
+    "id": 1,
+    "homeName": "Sunset Cove Villa",
+    "location": "Uluwatu, Bali, Indonesia",
+    "pricePerNight": 285,
+    "currency": "USD",
+    "photo": "home_01.jpg",
+    "houseRulesDocument": "house_rules_pdfs/house_rules_01.pdf",
+    "description": "A contemporary ocean-view villa with an infinity pool and open-plan living spaces.",
+    "houseRules": [
+      "No smoking indoors.",
+      "Respect quiet hours from 10:00 PM to 8:00 AM.",
+      "Leave the property tidy at checkout."
+    ]
+  },
+  {
+    "id": 2,
+    "homeName": "Pinewood Cabin Retreat",
+    "location": "Whistler, British Columbia, Canada",
+    "pricePerNight": 165,
+    "currency": "USD",
+    "photo": "home_02.jpg",
+    "houseRulesDocument": "house_rules_pdfs/house_rules_02.pdf",
+    "description": "A warm timber cabin surrounded by evergreens, with a private fire-pit area.",
+    "houseRules": [
+      "No smoking indoors.",
+      "Respect quiet hours from 10:00 PM to 8:00 AM.",
+      "Leave the property tidy at checkout."
+    ]
+  },
+  {
+    "id": 3,
+    "homeName": "Aegean Blue House",
+    "location": "Oia, Santorini, Greece",
+    "pricePerNight": 240,
+    "currency": "USD",
+    "photo": "home_03.jpg",
+    "houseRulesDocument": "house_rules_pdfs/house_rules_03.pdf",
+    "description": "A whitewashed island home with a bright blue dome and sea-facing terrace.",
+    "houseRules": [
+      "No smoking indoors.",
+      "Respect quiet hours from 10:00 PM to 8:00 AM.",
+      "Leave the property tidy at checkout."
+    ]
+  },
+  {
+    "id": 4,
+    "homeName": "Golden Hour Residence",
+    "location": "Los Angeles, California, USA",
+    "pricePerNight": 310,
+    "currency": "USD",
+    "photo": "home_04.jpg",
+    "houseRulesDocument": "house_rules_pdfs/house_rules_04.pdf",
+    "description": "A modern glass-fronted home with landscaped gardens and sunset views.",
+    "houseRules": [
+      "No smoking indoors.",
+      "Respect quiet hours from 10:00 PM to 8:00 AM.",
+      "Leave the property tidy at checkout."
+    ]
+  },
+  {
+    "id": 5,
+    "homeName": "Bright Garden Apartment",
+    "location": "Lisbon, Portugal",
+    "pricePerNight": 125,
+    "currency": "USD",
+    "photo": "home_05.jpg",
+    "houseRulesDocument": "house_rules_pdfs/house_rules_05.pdf",
+    "description": "A sunlit apartment with a calm neutral interior and leafy indoor plants.",
+    "houseRules": [
+      "No smoking indoors.",
+      "Respect quiet hours from 10:00 PM to 8:00 AM.",
+      "Leave the property tidy at checkout."
+    ]
+  },
+  {
+    "id": 6,
+    "homeName": "Palm Shore Bungalow",
+    "location": "Koh Samui, Thailand",
+    "pricePerNight": 190,
+    "currency": "USD",
+    "photo": "home_06.jpg",
+    "houseRulesDocument": "house_rules_pdfs/house_rules_06.pdf",
+    "description": "A tropical beachfront bungalow steps from clear water and soft sandy beach.",
+    "houseRules": [
+      "No smoking indoors.",
+      "Respect quiet hours from 10:00 PM to 8:00 AM.",
+      "Leave the property tidy at checkout."
+    ]
+  },
+  {
+    "id": 7,
+    "homeName": "Willow Creek Family Home",
+    "location": "Austin, Texas, USA",
+    "pricePerNight": 220,
+    "currency": "USD",
+    "photo": "home_07.jpg",
+    "houseRulesDocument": "house_rules_pdfs/house_rules_07.pdf",
+    "description": "A spacious family home with a welcoming front porch and landscaped yard.",
+    "houseRules": [
+      "No smoking indoors.",
+      "Respect quiet hours from 10:00 PM to 8:00 AM.",
+      "Leave the property tidy at checkout."
+    ]
+  },
+  {
+    "id": 8,
+    "homeName": "Stoneflower Cottage",
+    "location": "Cotswolds, England",
+    "pricePerNight": 175,
+    "currency": "USD",
+    "photo": "home_08.jpg",
+    "houseRulesDocument": "house_rules_pdfs/house_rules_08.pdf",
+    "description": "A traditional stone cottage tucked into a quiet garden in the countryside.",
+    "houseRules": [
+      "No smoking indoors.",
+      "Respect quiet hours from 10:00 PM to 8:00 AM.",
+      "Leave the property tidy at checkout."
+    ]
+  },
+  {
+    "id": 9,
+    "homeName": "Skyline View Apartment",
+    "location": "Dubai, United Arab Emirates",
+    "pricePerNight": 205,
+    "currency": "USD",
+    "photo": "home_09.jpg",
+    "houseRulesDocument": "house_rules_pdfs/house_rules_09.pdf",
+    "description": "A contemporary high-rise apartment with wide city views and a comfortable lounge.",
+    "houseRules": [
+      "No smoking indoors.",
+      "Respect quiet hours from 10:00 PM to 8:00 AM.",
+      "Leave the property tidy at checkout."
+    ]
+  },
+  {
+    "id": 10,
+    "homeName": "Palm Haven Villa",
+    "location": "Phuket, Thailand",
+    "pricePerNight": 275,
+    "currency": "USD",
+    "photo": "home_10.jpg",
+    "houseRulesDocument": "house_rules_pdfs/house_rules_10.pdf",
+    "description": "A tropical villa with a private swimming pool and lush palm-filled surroundings.",
+    "houseRules": [
+      "No smoking indoors.",
+      "Respect quiet hours from 10:00 PM to 8:00 AM.",
+      "Leave the property tidy at checkout."
+    ]
+  },
+  {
+    "id": 11,
+    "homeName": "Alpine Glass Chalet",
+    "location": "Zermatt, Switzerland",
+    "pricePerNight": 330,
+    "currency": "USD",
+    "photo": "home_11.jpg",
+    "houseRulesDocument": "house_rules_pdfs/house_rules_11.pdf",
+    "description": "A glass-fronted mountain chalet surrounded by snow-covered alpine scenery.",
+    "houseRules": [
+      "No smoking indoors.",
+      "Respect quiet hours from 10:00 PM to 8:00 AM.",
+      "Leave the property tidy at checkout."
+    ]
+  },
+  {
+    "id": 12,
+    "homeName": "Coastal Light Apartment",
+    "location": "Nice, France",
+    "pricePerNight": 185,
+    "currency": "USD",
+    "photo": "home_12.jpg",
+    "houseRulesDocument": "house_rules_pdfs/house_rules_12.pdf",
+    "description": "A bright coastal apartment with large windows and a relaxed seaside feel.",
+    "houseRules": [
+      "No smoking indoors.",
+      "Respect quiet hours from 10:00 PM to 8:00 AM.",
+      "Leave the property tidy at checkout."
+    ]
+  },
+  {
+    "id": 13,
+    "homeName": "Oceanfront Modern Villa",
+    "location": "Malibu, California, USA",
+    "pricePerNight": 390,
+    "currency": "USD",
+    "photo": "home_13.jpg",
+    "houseRulesDocument": "house_rules_pdfs/house_rules_13.pdf",
+    "description": "A sleek luxury villa with an infinity pool overlooking the ocean.",
+    "houseRules": [
+      "No smoking indoors.",
+      "Respect quiet hours from 10:00 PM to 8:00 AM.",
+      "Leave the property tidy at checkout."
+    ]
+  },
+  {
+    "id": 14,
+    "homeName": "Lakeside Timber Cabin",
+    "location": "Lake Tahoe, California, USA",
+    "pricePerNight": 210,
+    "currency": "USD",
+    "photo": "home_14.jpg",
+    "houseRulesDocument": "house_rules_pdfs/house_rules_14.pdf",
+    "description": "A secluded timber cabin set among tall trees beside a peaceful lake.",
+    "houseRules": [
+      "No smoking indoors.",
+      "Respect quiet hours from 10:00 PM to 8:00 AM.",
+      "Leave the property tidy at checkout."
+    ]
+  },
+  {
+    "id": 15,
+    "homeName": "Rosewood Manor",
+    "location": "Bath, England",
+    "pricePerNight": 260,
+    "currency": "USD",
+    "photo": "home_15.jpg",
+    "houseRulesDocument": "house_rules_pdfs/house_rules_15.pdf",
+    "description": "An elegant country residence with classic architecture and warm evening lighting.",
+    "houseRules": [
+      "No smoking indoors.",
+      "Respect quiet hours from 10:00 PM to 8:00 AM.",
+      "Leave the property tidy at checkout."
+    ]
+  },
+  {
+    "id": 16,
+    "homeName": "Minimalist Courtyard House",
+    "location": "Melbourne, Australia",
+    "pricePerNight": 230,
+    "currency": "USD",
+    "photo": "home_16.jpg",
+    "houseRulesDocument": "house_rules_pdfs/house_rules_16.pdf",
+    "description": "A clean-lined modern home with expansive glazing and a private garden.",
+    "houseRules": [
+      "No smoking indoors.",
+      "Respect quiet hours from 10:00 PM to 8:00 AM.",
+      "Leave the property tidy at checkout."
+    ]
+  },
+  {
+    "id": 17,
+    "homeName": "Blue Door Island Stay",
+    "location": "Paros, Greece",
+    "pricePerNight": 195,
+    "currency": "USD",
+    "photo": "home_17.jpg",
+    "houseRulesDocument": "house_rules_pdfs/house_rules_17.pdf",
+    "description": "A charming white island home with a vivid blue door and sea-view terrace.",
+    "houseRules": [
+      "No smoking indoors.",
+      "Respect quiet hours from 10:00 PM to 8:00 AM.",
+      "Leave the property tidy at checkout."
+    ]
+  },
+  {
+    "id": 18,
+    "homeName": "Panorama Living Suite",
+    "location": "Cape Town, South Africa",
+    "pricePerNight": 215,
+    "currency": "USD",
+    "photo": "home_18.jpg",
+    "houseRulesDocument": "house_rules_pdfs/house_rules_18.pdf",
+    "description": "A spacious contemporary suite with floor-to-ceiling windows and ocean views.",
+    "houseRules": [
+      "No smoking indoors.",
+      "Respect quiet hours from 10:00 PM to 8:00 AM.",
+      "Leave the property tidy at checkout."
+    ]
+  },
+  {
+    "id": 19,
+    "homeName": "Meadowlight Cottage",
+    "location": "Lake District, England",
+    "pricePerNight": 155,
+    "currency": "USD",
+    "photo": "home_19.jpg",
+    "houseRulesDocument": "house_rules_pdfs/house_rules_19.pdf",
+    "description": "A cozy countryside cottage with a garden path and warm illuminated windows.",
+    "houseRules": [
+      "No smoking indoors.",
+      "Respect quiet hours from 10:00 PM to 8:00 AM.",
+      "Leave the property tidy at checkout."
+    ]
+  },
+  {
+    "id": 20,
+    "homeName": "Lagoon Overwater Bungalow",
+    "location": "Bora Bora, French Polynesia",
+    "pricePerNight": 420,
+    "currency": "USD",
+    "photo": "home_20.jpg",
+    "houseRulesDocument": "house_rules_pdfs/house_rules_20.pdf",
+    "description": "A thatched overwater bungalow with a private deck above a turquoise lagoon.",
+    "houseRules": [
+      "No smoking indoors.",
+      "Respect quiet hours from 10:00 PM to 8:00 AM.",
+      "Leave the property tidy at checkout."
+    ]
+  }
+]

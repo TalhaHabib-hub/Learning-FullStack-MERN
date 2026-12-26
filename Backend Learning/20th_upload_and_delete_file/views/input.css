@@ -125,46 +125,46 @@
 
 @layer base {
     :root {
-        color-scheme: dark;
+        color-scheme: light;
     }
 
     *, ::before, ::after {
-        border-color: #174D38;
-        --tw-ring-offset-color: #071D16;
-        --tw-ring-color: #2E7D5B;
+        border-color: #e5e7eb;
+        --tw-ring-offset-color: #ffffff;
+        --tw-ring-color: #ff385c;
     }
 
     ::selection {
-        background-color: #2E7D5B;
-        color: #D6F7E8;
+        background-color: #ff385c;
+        color: #ffffff;
     }
 
     body {
-        background-color: #071D16;
-        color: #D6F7E8;
+        background-color: #ffffff;
+        color: #222222;
     }
 
     ::placeholder {
-        color: #5EBE97;
+        color: #717171;
         opacity: 1;
     }
 
     input[type="file"]::file-selector-button {
         margin-right: 0.75rem;
-        border: 1px solid #2E7D5B;
+        border: 1px solid #e5e7eb;
         border-radius: 0.5rem;
-        background-color: #174D38;
-        color: #D6F7E8;
+        background-color: #fff5f5;
+        color: #222222;
         padding: 0.5rem 0.75rem;
         cursor: pointer;
     }
 
     input[type="file"]::file-selector-button:hover {
-        background-color: #2E7D5B;
+        background-color: #ffe4e6;
     }
 
     option {
-        background-color: #0E3B2E;
-        color: #D6F7E8;
+        background-color: #ffffff;
+        color: #222222;
     }
 }
